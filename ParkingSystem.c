@@ -5,7 +5,16 @@
 #define TRUCK_SUV_RATE 6.0
 #define MAX_FEE 25.0
 
+// Function prototypes
+int readNumberInRange(int min, int max);
+int getVehicleType(void);
+void displayMenu(void);
+void printDailySummary(int totalCustomers, int motorcycleCount, int sedanCount, int coupeCount, int truckCount, int suvCount, double totalRevenue, int isFinal);
+void printReceipt(int receiptNumber, int vehicleType, int hours, double fee);
+int getParkingHours(void);
 double getHourlyRate(int vehicleType);
+double calculateFee(int vehicleType, int hours);
+
 
 int readNumberInRange(int min, int max)
 {
@@ -53,7 +62,7 @@ void displayMenu(void)
 }
 
 
-void printDailySumary(int totalCustomers, int motorcycleCount, int sedanCount, int coupeCount, int truckCount, int suvCount, double totalRevenue, int isFinal)
+void printDailySummary(int totalCustomers, int motorcycleCount, int sedanCount, int coupeCount, int truckCount, int suvCount, double totalRevenue, int isFinal)
 {
     if(isFinal == 1)
     {
@@ -170,11 +179,11 @@ int main(void)
                                 break;
 
                         case 2:
-                                printDailySumary(totalCustomers, motorcycleCount, sedanCount, coupeCount, truckCount, suvCount, totalCustomers, 0);
+                                printDailySummary(totalCustomers, motorcycleCount, sedanCount, coupeCount, truckCount, suvCount, totalCustomers, 0);
                                 break;
 
                         case 3:
-                                printDailySumary(totalCustomers, motorcycleCount, sedanCount, coupeCount, truckCount, suvCount, totalCustomers, 1);                                
+                                printDailySummary(totalCustomers, motorcycleCount, sedanCount, coupeCount, truckCount, suvCount, totalCustomers, 1);                                
                                 running = 0;
                                 break;
                 }

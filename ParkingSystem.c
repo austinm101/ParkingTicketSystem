@@ -5,25 +5,41 @@
 #define TRUCK_SUV_RATE 6.0
 #define MAX_FEE 25.0
 
+// function prototypes
+int readNumberInRange(int min, int max);
+int getVehicleType(void);
+void displayMenu(void);
+void printDailySummary(int totalCustomers, int motorcycleCount, int sedanCount, int coupeCount,
+                       int truckCount, int suvCount, double totalRevenue, int isFinal);
+void printReceipt(int receiptNumber, int vehicleType, int hours, double fee);
+int getParkingHours(void);
 double getHourlyRate(int vehicleType);
+double calculateFee(int vehicleType, int hours);
+
 
 int readNumberInRange(int min, int max)
 {
         int number;
+        int result;
 
         while (1)
         {
-                if (scanf("%d", &number) != 1)
+                result = scanf("%d", &number);
+
+                if (result != 1)
                 {
-                        printf("Invalid input. Enter a whole number from %d to %d: ", min, max);
+                        // if the user enters nonnumeric input, this clears the invalid characters from the input buffer
+                        // getchar() reads and removes one character each call until it reaches '\n'
+                        // this prevents scanf() from reading the same invalid input and causing an infinite loop
+                        int ch;
+                        ch = getchar();
 
-                        // Clear invalid input from the buffer
-                        while (getchar() != '\n');
-
-                        continue;
+                        while (ch != '\n')
+                        {
+                                ch = getchar();
+                        }
                 }
-
-                if (number >= min && number <= max)
+                else if (number >= min && number <= max)
                 {
                         return number;
                 }
@@ -34,9 +50,9 @@ int readNumberInRange(int min, int max)
 
 int getVehicleType(void)
 {
-    printf("===== NEW CUSTOMER =====\n");
+    printf("\n===== NEW CUSTOMER =====\n\n");
     printf("Select Vehicle Type:\n");
-    printf("1. Motorcycle\n2. Sedan\n3. Coupe\n4. Truck\n5. SUV");
+    printf("1. Motorcycle\n2. Sedan\n3. Coupe\n4. Truck\n5. SUV\n\n");
     
     printf("Enter your choice: ");
     
@@ -53,53 +69,55 @@ void displayMenu(void)
 }
 
 
-void printDailySumary(int totalCustomers, int motorcycleCount, int sedanCount, int coupeCount, int truckCount, int suvCount, double totalRevenue, int isFinal)
+void printDailySummary(int totalCustomers, int motorcycleCount, int sedanCount, int coupeCount, int truckCount, int suvCount, double totalRevenue, int isFinal)
 {
     if(isFinal == 1)
     {
-        printf("\n===== Final Daily Summary =====\n\n");
+        printf("\n===== FINAL DAILY SUMMARY =====\n");
     }
     else
     {
-        printf("\n===== Daily Summary\n\n");
+        printf("\n===== DAILY SUMMARY =====\n");
     }
 
-    printf("Total Customers: %d\n", totalCustomers);
+    printf("Total Customers: %d\n\n", totalCustomers);
     printf("Motorcycles:     %d\n", motorcycleCount);
     printf("Sedans:          %d\n", sedanCount);
     printf("Coupes:          %d\n", coupeCount);
     printf("Trucks:          %d\n", truckCount);
-    printf("SUVs:            %d\n", truckCount);
-    printf("Total Revenue:   %.2f\n", totalRevenue);
+    printf("SUVs:            %d\n\n", suvCount);
+    printf("Total Revenue:   $%.2f\n", totalRevenue);
 
     if(totalCustomers == 0)
     {
         printf("\nNo customers have been processed yet.\n");
     }
+
+    printf("===============================\n");
 }
 
-void printReceipt(int receiptNumber, int vehicleType, int hours, double fee) {
-	
-	printf("===== PARKING RECEIPT =====\n");
+void printReceipt(int receiptNumber, int vehicleType, int hours, double fee) 
+{
+	printf("\n===== PARKING RECEIPT =====\n");
 	printf("Receipt Number: %d\n", receiptNumber);
-	printf("Hours Parked: %d\n", hours);
-	switch (vehicleType) {
-		case 1: printf("Vehicle Type: Motorcycle\n"); 
+        switch (vehicleType) 
+        {
+		case 1: printf("Vehicle Type:   Motorcycle\n"); 
       		break;
-		case 2: printf("Vehicle Type: Sedan\n");
+		case 2: printf("Vehicle Type:   Sedan\n");
       		break;
-		case 3: printf("Vehicle Type: Coupe\n");
+		case 3: printf("Vehicle Type:   Coupe\n");
       		break;
-		case 4: printf("Vehicle Type: Truck\n");
+		case 4: printf("Vehicle Type:   Truck\n");
       		break;
-		case 5: printf("Vehicle Type: SUV\n");
+		case 5: printf("Vehicle Type:   SUV\n");
       		break;
-    		}
-
-	printf("Hourly Rate: $%.2f\n", getHourlyRate(vehicleType));
-	printf("Total Fee: $%.2f\n", fee);
-	printf("===========================\n\n");	
-	}
+    	}
+	printf("Hours Parked:   %d\n", hours);
+	printf("Hourly Rate:    $%.2f\n", getHourlyRate(vehicleType));
+	printf("Total Fee:      $%.2f\n", fee);
+	printf("===========================\n");
+}
 	
 
 int getParkingHours(void)
@@ -130,9 +148,9 @@ double calculateFee(int vehicleType, int hours)
     double vehiclePrice = getHourlyRate(vehicleType);
     
     double totalFee = vehiclePrice * hours;
-    if(totalFee >= 25.00)
+    if(totalFee >= MAX_FEE)
     {
-        return 25.00;
+        return MAX_FEE;
     }
     
     return totalFee;
@@ -148,11 +166,11 @@ int main(void)
         int suvCount = 0;
         double totalRevenue = 0.0;
 
+        int choice;
         int vehicleType = 0;
         int hours = 0;
         double fee = 0.0;
 
-        int choice;
         int running = 1;
 
 
@@ -164,22 +182,36 @@ int main(void)
                 switch (choice)
                 {
                         case 1:
-                                getVehicleType();
-                                getParkingHours();
+                                vehicleType = getVehicleType();
+                                hours = getParkingHours();
+
+                                fee = calculateFee(vehicleType, hours);
+                                totalCustomers++;
+                                totalRevenue += fee;
+
+                                switch (vehicleType)
+                                {
+                                        case 1: motorcycleCount++; break;
+                                        case 2: sedanCount++; break;
+                                        case 3: coupeCount++; break;
+                                        case 4: truckCount++; break;
+                                        case 5: suvCount++; break;
+                                }
+                                printReceipt(totalCustomers, vehicleType, hours, fee);
 
                                 break;
 
                         case 2:
-                                printDailySumary(totalCustomers, motorcycleCount, sedanCount, coupeCount, truckCount, suvCount, totalCustomers, 0);
+                                printDailySummary(totalCustomers, motorcycleCount, sedanCount, coupeCount, truckCount, suvCount, totalRevenue, 0);
                                 break;
 
                         case 3:
-                                printDailySumary(totalCustomers, motorcycleCount, sedanCount, coupeCount, truckCount, suvCount, totalCustomers, 1);                                
+                                printDailySummary(totalCustomers, motorcycleCount, sedanCount, coupeCount, truckCount, suvCount, totalRevenue, 1);
                                 running = 0;
                                 break;
                 }
         }
 
-        printf("\nThank you for using the Parking Garage Fee System!\n");
+        printf("\nThank you for using the Parking Garage Fee System!\n\n");
         return 0;
 }

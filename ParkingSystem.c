@@ -43,9 +43,9 @@ int readNumberInRange(int min, int max)
 
 int getVehicleType(void)
 {
-    printf("===== NEW CUSTOMER =====\n");
+    printf("\n===== NEW CUSTOMER =====\n\n");
     printf("Select Vehicle Type:\n");
-    printf("1. Motorcycle\n2. Sedan\n3. Coupe\n4. Truck\n5. SUV");
+    printf("1. Motorcycle\n2. Sedan\n3. Coupe\n4. Truck\n5. SUV\n\n");
     
     printf("Enter your choice: ");
     
@@ -66,33 +66,36 @@ void printDailySummary(int totalCustomers, int motorcycleCount, int sedanCount, 
 {
     if(isFinal == 1)
     {
-        printf("\n===== Final Daily Summary =====\n\n");
+        printf("\n===== FINAL DAILY SUMMARY =====\n");
     }
     else
     {
-        printf("\n===== Daily Summary =====\n\n");
+        printf("\n===== DAILY SUMMARY =====\n");
     }
 
-    printf("Total Customers: %d\n", totalCustomers);
+    printf("Total Customers: %d\n\n", totalCustomers);
     printf("Motorcycles:     %d\n", motorcycleCount);
     printf("Sedans:          %d\n", sedanCount);
     printf("Coupes:          %d\n", coupeCount);
     printf("Trucks:          %d\n", truckCount);
-    printf("SUVs:            %d\n", suvCount);
-    printf("Total Revenue:   %.2f\n", totalRevenue);
+    printf("SUVs:            %d\n\n", suvCount);
+    printf("Total Revenue:  $%.2f\n", totalRevenue);
 
     if(totalCustomers == 0)
     {
         printf("\nNo customers have been processed yet.\n");
     }
+
+    printf("===============================\n");
 }
 
-void printReceipt(int receiptNumber, int vehicleType, int hours, double fee) {
-	
+void printReceipt(int receiptNumber, int vehicleType, int hours, double fee) 
+{
 	printf("===== PARKING RECEIPT =====\n");
 	printf("Receipt Number: %d\n", receiptNumber);
 	printf("Hours Parked: %d\n", hours);
-	switch (vehicleType) {
+	switch (vehicleType) 
+        {
 		case 1: printf("Vehicle Type: Motorcycle\n"); 
       		break;
 		case 2: printf("Vehicle Type: Sedan\n");
@@ -103,12 +106,12 @@ void printReceipt(int receiptNumber, int vehicleType, int hours, double fee) {
       		break;
 		case 5: printf("Vehicle Type: SUV\n");
       		break;
-    		}
+    	}
 
 	printf("Hourly Rate: $%.2f\n", getHourlyRate(vehicleType));
 	printf("Total Fee: $%.2f\n", fee);
-	printf("===========================\n\n");	
-	}
+	printf("===========================\n");
+}
 	
 
 int getParkingHours(void)
@@ -189,6 +192,6 @@ int main(void)
                 }
         }
 
-        printf("\nThank you for using the Parking Garage Fee System!\n");
+        printf("\nThank you for using the Parking Garage Fee System!\n\n");
         return 0;
 }

@@ -5,6 +5,8 @@
 #define TRUCK_SUV_RATE 6.0
 #define MAX_FEE 25.0
 
+double getHourlyRate(int vehicleType);
+
 int readNumberInRange(int min, int max)
 {
         int number;
@@ -76,6 +78,30 @@ void printDailySumary(int totalCustomers, int motorcycleCount, int sedanCount, i
     }
 }
 
+void printReceipt(int receiptNumber, int vehicleType, int hours, double fee) {
+	
+	printf("===== PARKING RECEIPT =====\n");
+	printf("Receipt Number: %d\n", receiptNumber);
+	printf("Hours Parked: %d\n", hours);
+	switch (vehicleType) {
+		case 1: printf("Vehicle Type: Motorcycle\n"); 
+      		break;
+		case 2: printf("Vehicle Type: Sedan\n");
+      		break;
+		case 3: printf("Vehicle Type: Coupe\n");
+      		break;
+		case 4: printf("Vehicle Type: Truck\n");
+      		break;
+		case 5: printf("Vehicle Type: SUV\n");
+      		break;
+    		}
+
+	printf("Hourly Rate: $%.2f\n", getHourlyRate(vehicleType));
+	printf("Total Fee: $%.2f\n", fee);
+	printf("===========================\n\n");	
+	}
+	
+
 int getParkingHours(void)
 {
     printf("Enter hours parked (1-24): ");
@@ -87,13 +113,13 @@ double getHourlyRate(int vehicleType)
     switch (vehicleType)
     {
         case 1:
-            return 2.00;
+            return MOTORCYCLE_RATE;
         case 2:
         case 3:
-            return 4.00;
+            return SEDAN_COUPE_RATE;
         case 4:
         case 5:
-            return 6.00;
+            return TRUCK_SUV_RATE;
         default:
             return 0.00;
     }
@@ -139,7 +165,8 @@ int main(void)
                 {
                         case 1:
                                 getVehicleType();
-                                getParkingHoure();
+                                getParkingHours();
+
                                 break;
 
                         case 2:

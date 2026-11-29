@@ -85,22 +85,18 @@ void printReceipt(int receiptNumber, int vehicleType, int hours, double fee) {
 	printf("Hours Parked: %d\n", hours);
 	switch (vehicleType) {
 		case 1: printf("Vehicle Type: Motorcycle\n"); 
-			printf("Hourly Rate: $%.2f\n", getHourlyRate(vehicleType));
       		break;
 		case 2: printf("Vehicle Type: Sedan\n");
-			printf("Hourly Rate: $%.2f\n", getHourlyRate(vehicleType));
       		break;
 		case 3: printf("Vehicle Type: Coupe\n");
-			printf("Hourly Rate: $%.2f\n", SEDAN_COUPE_RATE);
       		break;
 		case 4: printf("Vehicle Type: Truck\n");
-			printf("Hourly Rate: $%.2f\n", TRUCK_SUV_RATE);
       		break;
 		case 5: printf("Vehicle Type: SUV\n");
-			printf("Hourly Rate: $%.2f\n", TRUCK_SUV_RATE);
       		break;
     		}
 
+	printf("Hourly Rate: $%.2f\n", getHourlyRate(vehicleType));
 	printf("Total Fee: $%.2f\n", fee);
 	printf("===========================\n\n");	
 	}

@@ -5,7 +5,7 @@
 #define TRUCK_SUV_RATE 6.0
 #define MAX_FEE 25.0
 
-double getHourlyRate(int vehichleType);
+double getHourlyRate(int vehicleType);
 
 int readNumberInRange(int min, int max)
 {
@@ -170,6 +170,7 @@ int main(void)
                         case 1:
                                 getVehicleType();
                                 getParkingHours();
+
                                 break;
 
                         case 2:

@@ -5,11 +5,12 @@
 #define TRUCK_SUV_RATE 6.0
 #define MAX_FEE 25.0
 
-// Function prototypes
+// function prototypes
 int readNumberInRange(int min, int max);
 int getVehicleType(void);
 void displayMenu(void);
-void printDailySummary(int totalCustomers, int motorcycleCount, int sedanCount, int coupeCount, int truckCount, int suvCount, double totalRevenue, int isFinal);
+void printDailySummary(int totalCustomers, int motorcycleCount, int sedanCount, int coupeCount,
+                       int truckCount, int suvCount, double totalRevenue, int isFinal);
 void printReceipt(int receiptNumber, int vehicleType, int hours, double fee);
 int getParkingHours(void);
 double getHourlyRate(int vehicleType);
@@ -19,20 +20,26 @@ double calculateFee(int vehicleType, int hours);
 int readNumberInRange(int min, int max)
 {
         int number;
+        int result;
 
         while (1)
         {
-                if (scanf("%d", &number) != 1)
+                result = scanf("%d", &number);
+
+                if (result != 1)
                 {
-                        printf("Invalid input. Enter a whole number from %d to %d: ", min, max);
+                        // if the user enters nonnumeric input, this clears the invalid characters from the input buffer
+                        // getchar() reads and removes one character each call until it reaches '\n'
+                        // this prevents scanf() from reading the same invalid input and causing an infinite loop
+                        int ch;
+                        ch = getchar();
 
-                        // Clear invalid input from the buffer
-                        while (getchar() != '\n');
-
-                        continue;
+                        while (ch != '\n')
+                        {
+                                ch = getchar();
+                        }
                 }
-
-                if (number >= min && number <= max)
+                else if (number >= min && number <= max)
                 {
                         return number;
                 }

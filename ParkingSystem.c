@@ -5,6 +5,8 @@
 #define TRUCK_SUV_RATE 6.0
 #define MAX_FEE 25.0
 
+double getHourlyRate(int vehichleType);
+
 int readNumberInRange(int min, int max)
 {
         int number;
@@ -83,10 +85,10 @@ void printReceipt(int receiptNumber, int vehicleType, int hours, double fee) {
 	printf("Hours Parked: %d\n", hours);
 	switch (vehicleType) {
 		case 1: printf("Vehicle Type: Motorcycle\n"); 
-			printf("Hourly Rate: $%.2f\n", MOTORCYCLE_RATE);
+			printf("Hourly Rate: $%.2f\n", getHourlyRate(vehicleType));
       		break;
 		case 2: printf("Vehicle Type: Sedan\n");
-			printf("Hourly Rate: $%.2f\n", SEDAN_COUPE_RATE);
+			printf("Hourly Rate: $%.2f\n", getHourlyRate(vehicleType));
       		break;
 		case 3: printf("Vehicle Type: Coupe\n");
 			printf("Hourly Rate: $%.2f\n", SEDAN_COUPE_RATE);
@@ -97,15 +99,47 @@ void printReceipt(int receiptNumber, int vehicleType, int hours, double fee) {
 		case 5: printf("Vehicle Type: SUV\n");
 			printf("Hourly Rate: $%.2f\n", TRUCK_SUV_RATE);
       		break;
-    }
+    		}
+
 	printf("Total Fee: $%.2f\n", fee);
 	printf("===========================\n\n");	
 	}
 	
+
 int getParkingHours(void)
 {
     printf("Enter hours parked (1-24): ");
     return readNumberInRange(1, 24);
+}
+
+double getHourlyRate(int vehicleType)
+{
+    switch (vehicleType)
+    {
+        case 1:
+            return MOTORCYCLE_RATE;
+        case 2:
+        case 3:
+            return SEDAN_COUPE_RATE;
+        case 4:
+        case 5:
+            return TRUCK_SUV_RATE;
+        default:
+            return 0.00;
+    }
+}
+
+double calculateFee(int vehicleType, int hours)
+{
+    double vehiclePrice = getHourlyRate(vehicleType);
+    
+    double totalFee = vehiclePrice * hours;
+    if(totalFee >= 25.00)
+    {
+        return 25.00;
+    }
+    
+    return totalFee;
 }
 
 int main(void)
@@ -134,8 +168,8 @@ int main(void)
                 switch (choice)
                 {
                         case 1:
-                                getVechicleType();
-                                getParkingHourse();
+                                getVehicleType();
+                                getParkingHours();
                                 break;
 
                         case 2:

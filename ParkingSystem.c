@@ -79,7 +79,7 @@ void printDailySummary(int totalCustomers, int motorcycleCount, int sedanCount, 
     printf("Coupes:          %d\n", coupeCount);
     printf("Trucks:          %d\n", truckCount);
     printf("SUVs:            %d\n\n", suvCount);
-    printf("Total Revenue:  $%.2f\n", totalRevenue);
+    printf("Total Revenue:   $%.2f\n", totalRevenue);
 
     if(totalCustomers == 0)
     {
@@ -91,25 +91,24 @@ void printDailySummary(int totalCustomers, int motorcycleCount, int sedanCount, 
 
 void printReceipt(int receiptNumber, int vehicleType, int hours, double fee) 
 {
-	printf("===== PARKING RECEIPT =====\n");
+	printf("\n===== PARKING RECEIPT =====\n");
 	printf("Receipt Number: %d\n", receiptNumber);
-	printf("Hours Parked: %d\n", hours);
-	switch (vehicleType) 
+        switch (vehicleType) 
         {
-		case 1: printf("Vehicle Type: Motorcycle\n"); 
+		case 1: printf("Vehicle Type:   Motorcycle\n"); 
       		break;
-		case 2: printf("Vehicle Type: Sedan\n");
+		case 2: printf("Vehicle Type:   Sedan\n");
       		break;
-		case 3: printf("Vehicle Type: Coupe\n");
+		case 3: printf("Vehicle Type:   Coupe\n");
       		break;
-		case 4: printf("Vehicle Type: Truck\n");
+		case 4: printf("Vehicle Type:   Truck\n");
       		break;
-		case 5: printf("Vehicle Type: SUV\n");
+		case 5: printf("Vehicle Type:   SUV\n");
       		break;
     	}
-
-	printf("Hourly Rate: $%.2f\n", getHourlyRate(vehicleType));
-	printf("Total Fee: $%.2f\n", fee);
+	printf("Hours Parked:   %d\n", hours);
+	printf("Hourly Rate:    $%.2f\n", getHourlyRate(vehicleType));
+	printf("Total Fee:      $%.2f\n", fee);
 	printf("===========================\n");
 }
 	
@@ -142,9 +141,9 @@ double calculateFee(int vehicleType, int hours)
     double vehiclePrice = getHourlyRate(vehicleType);
     
     double totalFee = vehiclePrice * hours;
-    if(totalFee >= 25.00)
+    if(totalFee >= MAX_FEE)
     {
-        return 25.00;
+        return MAX_FEE;
     }
     
     return totalFee;
@@ -160,11 +159,11 @@ int main(void)
         int suvCount = 0;
         double totalRevenue = 0.0;
 
+        int choice;
         int vehicleType = 0;
         int hours = 0;
         double fee = 0.0;
 
-        int choice;
         int running = 1;
 
 
@@ -176,8 +175,22 @@ int main(void)
                 switch (choice)
                 {
                         case 1:
-                                getVehicleType();
-                                getParkingHours();
+                                vehicleType = getVehicleType();
+                                hours = getParkingHours();
+
+                                fee = calculateFee(vehicleType, hours);
+                                totalCustomers++;
+                                totalRevenue += fee;
+
+                                switch (vehicleType)
+                                {
+                                        case 1: motorcycleCount++; break;
+                                        case 2: sedanCount++; break;
+                                        case 3: coupeCount++; break;
+                                        case 4: truckCount++; break;
+                                        case 5: suvCount++; break;
+                                }
+                                printReceipt(totalCustomers, vehicleType, hours, fee);
 
                                 break;
 

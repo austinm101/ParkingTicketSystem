@@ -70,7 +70,7 @@ void printDailySummary(int totalCustomers, int motorcycleCount, int sedanCount, 
     }
     else
     {
-        printf("\n===== Daily Summary\n\n");
+        printf("\n===== Daily Summary =====\n\n");
     }
 
     printf("Total Customers: %d\n", totalCustomers);
@@ -78,7 +78,7 @@ void printDailySummary(int totalCustomers, int motorcycleCount, int sedanCount, 
     printf("Sedans:          %d\n", sedanCount);
     printf("Coupes:          %d\n", coupeCount);
     printf("Trucks:          %d\n", truckCount);
-    printf("SUVs:            %d\n", truckCount);
+    printf("SUVs:            %d\n", suvCount);
     printf("Total Revenue:   %.2f\n", totalRevenue);
 
     if(totalCustomers == 0)
@@ -179,11 +179,11 @@ int main(void)
                                 break;
 
                         case 2:
-                                printDailySummary(totalCustomers, motorcycleCount, sedanCount, coupeCount, truckCount, suvCount, totalCustomers, 0);
+                                printDailySummary(totalCustomers, motorcycleCount, sedanCount, coupeCount, truckCount, suvCount, totalRevenue, 0);
                                 break;
 
                         case 3:
-                                printDailySummary(totalCustomers, motorcycleCount, sedanCount, coupeCount, truckCount, suvCount, totalCustomers, 1);                                
+                                printDailySummary(totalCustomers, motorcycleCount, sedanCount, coupeCount, truckCount, suvCount, totalRevenue, 1);
                                 running = 0;
                                 break;
                 }
